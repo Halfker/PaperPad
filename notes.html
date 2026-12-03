@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperPad</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Formatting & Appearance Bar -->
+    <header class="toolbar" role="toolbar" aria-label="Note formatting and appearance">
+      <div class="toolbar-group toolbar-brand">
+        <img src="./icons/icon.svg" alt="" class="brand-icon" />
+        <span class="brand-title">PaperPad</span>
+      </div>
+
+      <div class="toolbar-divider"></div>
+
+      <!-- Text Thickness & Basic Formatting -->
+      <div class="toolbar-group">
+        <label class="sr-only" for="font-weight-select">Text thickness</label>
+        <select id="font-weight-select" class="tb-select" title="Font thickness (selected text)">
+          <option value="300">Light (300)</option>
+          <option value="400" selected>Normal (400)</option>
+          <option value="500">Medium (500)</option>
+          <option value="600">SemiBold (600)</option>
+          <option value="700">Bold (700)</option>
+          <option value="800">Heavy (800)</option>
+        </select>
+
+        <button type="button" class="tb-btn" data-cmd="bold" title="Bold (Ctrl+B)">
+          <strong>B</strong>
+        </button>
+        <button type="button" class="tb-btn" data-cmd="italic" title="Italic (Ctrl+I)">
+          <em>I</em>
+        </button>
+        <button type="button" class="tb-btn" data-cmd="underline" title="Underline (Ctrl+U)">
+          <u>U</u>
+        </button>
+
+        <!-- Text Color Popover Trigger -->
+        <div class="popover-anchor">
+          <button type="button" id="text-color-btn" class="tb-btn tb-color-btn" title="Text color">
+            <span class="color-letter">A</span>
+            <span id="text-color-bar" class="color-bar"></span>
+          </button>
+          <div id="text-color-popover" class="popover hidden" role="dialog" aria-label="Text color">
+            <div class="popover-title">Text Color</div>
+            <div id="text-color-swatches" class="swatch-grid"></div>
+            <div class="popover-custom-row">
+              <label for="text-color-picker">Custom</label>
+              <input type="color" id="text-color-picker" value="#1E293B" />
+              <button type="button" id="text-color-reset" class="mini-btn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlight Popover Trigger -->
+        <div class="popover-anchor">
+          <button type="button" id="highlight-btn" class="tb-btn" title="Highlight text">
+            <span class="highlight-badge">H</span>
+          </button>
+          <div id="highlight-popover" class="popover hidden" role="dialog" aria-label="Highlight color">
+            <div class="popover-title">Highlight</div>
+            <div id="highlight-swatches" class="swatch-grid"></div>
+            <div class="popover-custom-row">
+              <button type="button" id="highlight-reset" class="mini-btn full-width">Remove Highlight</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-divider"></div>
+
+      <!-- Structure: Headings, Lists, Checklists -->
+      <div class="toolbar-group">
+        <button type="button" class="tb-btn" data-cmd="h1" title="Heading 1">H1</button>
+        <button type="button" class="tb-btn" data-cmd="h2" title="Heading 2">H2</button>
+        <button type="button" class="tb-btn" data-cmd="bulletList" title="Bullet list">• List</button>
+        <button type="button" class="tb-btn" data-cmd="taskList" title="Checklist (or type [] )">☑ Tasks</button>
+      </div>
+
+      <div class="toolbar-divider"></div>
+
+      <!-- Notepad Appearance: Background Color, Lined Paper, Font -->
+      <div class="toolbar-group">
+        <div class="popover-anchor">
+          <button type="button" id="paper-style-btn" class="tb-btn" title="Notepad background & style">
+            🎨 Paper
+          </button>
+          <div id="paper-style-popover" class="popover popover-wide hidden" role="dialog" aria-label="Notepad appearance">
+            <div class="popover-title">Notepad Background</div>
+            <div id="bg-preset-grid" class="preset-grid"></div>
+
+            <div class="popover-custom-row">
+              <label for="custom-bg-picker">Custom background</label>
+              <input type="color" id="custom-bg-picker" value="#FFFBE0" />
+            </div>
+
+            <div class="popover-sep"></div>
+
+            <div class="popover-title">Real Notepad Look</div>
+            <label class="toggle-row">
+              <input type="checkbox" id="toggle-lined-paper" checked />
+              <span>Lined paper rules</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="toggle-margin-line" checked />
+              <span>Red margin line</span>
+            </label>
+
+            <div class="popover-sep"></div>
+
+            <div class="popover-title">Default Font</div>
+            <div class="appearance-row">
+              <label for="font-family-select">Style</label>
+              <select id="font-family-select" class="tb-select">
+                <option value="sans">Clean Sans</option>
+                <option value="serif">Classic Serif</option>
+                <option value="mono">Monospace</option>
+                <option value="handwriting">Notepad Script</option>
+              </select>
+            </div>
+            <div class="appearance-row">
+              <label for="font-size-range">Size (<span id="font-size-value">16px</span>)</label>
+              <input type="range" id="font-size-range" min="13" max="24" step="1" value="16" />
+            </div>
+            <div class="appearance-row">
+              <label for="default-weight-select">Base weight</label>
+              <select id="default-weight-select" class="tb-select">
+                <option value="300">Light (300)</option>
+                <option value="400" selected>Normal (400)</option>
+                <option value="500">Medium (500)</option>
+                <option value="600">SemiBold (600)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="quick-lined-btn" class="tb-btn" title="Toggle lined notepad paper">
+          ≡ Lined
+        </button>
+      </div>
+
+      <div class="toolbar-spacer"></div>
+
+      <!-- Utilities: Copy, Export/Import, Snapshots, Save Status -->
+      <div class="toolbar-group">
+        <span id="save-status" class="save-status" title="Local storage status">Saved</span>
+        <span id="word-count" class="word-count">0 words</span>
+
+        <button type="button" id="copy-all-btn" class="tb-btn" title="Copy entire note as Markdown (Ctrl+Shift+C)">
+          Copy
+        </button>
+
+        <div class="popover-anchor">
+          <button type="button" id="export-menu-btn" class="tb-btn" title="Export or import notes">
+            File ▾
+          </button>
+          <div id="export-menu-popover" class="popover popover-menu hidden" role="menu">
+            <button type="button" id="export-md-btn" class="menu-item">Export as Markdown (.md)</button>
+            <button type="button" id="export-html-btn" class="menu-item">Export as Styled HTML (.html)</button>
+            <div class="popover-sep"></div>
+            <button type="button" id="import-append-btn" class="menu-item">Import &amp; Append (.md / .txt)</button>
+            <button type="button" id="import-replace-btn" class="menu-item">Import &amp; Replace (.md / .txt)</button>
+          </div>
+        </div>
+
+        <button type="button" id="history-btn" class="tb-btn" title="Local version snapshots">
+          History
+        </button>
+      </div>
+    </header>
+
+    <!-- Hidden File Input for Import -->
+    <input type="file" id="import-file-input" accept=".md,.markdown,.txt,.html,.htm" class="hidden" />
+
+    <!-- Main Notepad Sheet -->
+    <main class="workspace">
+      <div id="notepad-sheet" class="notepad-sheet lined-paper with-margin">
+        <div id="editor-container" class="editor-container"></div>
+      </div>
+    </main>
+
+    <!-- Slide-Over Snapshot History Drawer -->
+    <aside id="history-drawer" class="history-drawer hidden" aria-label="Version history">
+      <div class="drawer-header">
+        <div>
+          <h2>Version History</h2>
+          <p class="drawer-subtitle">Saved locally in Firefox</p>
+        </div>
+        <button type="button" id="close-history-btn" class="tb-btn" aria-label="Close history">✕</button>
+      </div>
+      <div class="drawer-actions">
+        <button type="button" id="save-snapshot-now-btn" class="primary-btn">+ Save Snapshot Now</button>
+      </div>
+      <div id="snapshot-list" class="snapshot-list"></div>
+    </aside>
+    <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

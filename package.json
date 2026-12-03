@@ -1,0 +1,34 @@
+{
+  "name": "paperpad-firefox",
+  "version": "1.0.0",
+  "description": "Fast, zero-data-loss local notepad extension for Firefox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "package": "rm -f paperpad-firefox.zip && npm run build && cd dist && zip -r ../paperpad-firefox.zip .",
+    "package:source": "rm -f paperpad-source.zip && zip -r paperpad-source.zip . -x 'node_modules/*' 'dist/*' 'store-assets/*' 'docs/*' '.git/*' '*.zip' '*.xpi'"
+  },
+  "dependencies": {
+    "@tiptap/core": "^2.11.5",
+    "@tiptap/extension-color": "^2.11.5",
+    "@tiptap/extension-highlight": "^2.11.5",
+    "@tiptap/extension-placeholder": "^2.11.5",
+    "@tiptap/extension-task-item": "^2.11.5",
+    "@tiptap/extension-task-list": "^2.11.5",
+    "@tiptap/extension-text-style": "^2.11.5",
+    "@tiptap/extension-underline": "^2.11.5",
+    "@tiptap/pm": "^2.11.5",
+    "@tiptap/starter-kit": "^2.11.5",
+    "marked": "^15.0.7",
+    "turndown": "^7.2.0"
+  },
+  "devDependencies": {
+    "@types/turndown": "^5.0.5",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}
