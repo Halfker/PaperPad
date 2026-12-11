@@ -9,9 +9,11 @@
   </a>
 </p>
 
-![PaperPad — Yellow Lined Notepad](docs/screenshots/yellow-notepad-lined.jpg)
+
 
 **PaperPad** is a fast, zero-data-loss local notepad extension for Firefox with real lined-paper styling, customizable themes, per-selection font thickness & color, version snapshots, Markdown/HTML import & export, and right-click quick capture.
+
+![PaperPad — Yellow Lined Notepad](docs/screenshots/yellow-notepad-lined.jpg)
 
 ## Install
 
