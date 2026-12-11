@@ -1,8 +1,21 @@
 # PaperPad for Firefox
 
+<p align="center">
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/paperpad-fast-local-notes/">
+    <img src="https://img.shields.io/badge/Firefox%20Add--ons-Get%20the%20Add--on-FF7139?logo=firefox-browser&logoColor=white" alt="Firefox Add-ons" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3" />
+  </a>
+</p>
+
 ![PaperPad — Yellow Lined Notepad](docs/screenshots/yellow-notepad-lined.jpg)
 
 **PaperPad** is a fast, zero-data-loss local notepad extension for Firefox with real lined-paper styling, customizable themes, per-selection font thickness & color, version snapshots, Markdown/HTML import & export, and right-click quick capture.
+
+## Install
+
+Install directly from [Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/paperpad-fast-local-notes/).
 
 ## Features
 
@@ -74,3 +87,7 @@ npm run package
 # Create the source code archive for AMO review (paperpad-source.zip)
 npm run package:source
 ```
+
+## License
+
+This project is licensed under the [GNU General Public License v3.0](LICENSE).
